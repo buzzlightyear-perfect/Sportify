@@ -10,7 +10,7 @@
              class="absolute inset-0 w-full h-full object-cover opacity-50">
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/35"></div>
 
-        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
             <div class="max-w-2xl">
                 <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/15 rounded-full px-3.5 py-1 text-xs font-medium text-gray-100 mb-4">
                     <span class="h-2 w-2 rounded-full bg-green-400"></span>
@@ -44,7 +44,7 @@
         </div>
     </section>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 space-y-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 space-y-5 sm:space-y-6">
         {{-- Ringkasan Pemesanan --}}
         <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             @php
@@ -66,12 +66,12 @@
         </section>
 
         {{-- Pemesanan Terdekat --}}
-        <section class="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs">
+        <section class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
+                <div class="min-w-0">
                     <h2 class="text-base font-bold text-gray-900">Pemesanan Terdekat</h2>
                     @if ($terdekat)
-                        <p class="text-sm text-gray-600 mt-1">
+                        <p class="text-sm text-gray-600 mt-1 truncate">
                             <strong class="text-gray-900">{{ $terdekat->lapangan?->nama }}</strong>
                             &middot; {{ $terdekat->tanggal_booking?->toDateString() }}
                             &middot; {{ substr($terdekat->jam_mulai, 0, 5) }}&ndash;{{ substr($terdekat->jam_selesai, 0, 5) }}
@@ -82,8 +82,8 @@
                 </div>
 
                 @if ($terdekat)
-                    <span class="inline-flex items-center self-start sm:self-center rounded-full px-3 py-1 text-xs font-semibold capitalize
-                        {{ $terdekat->status === 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                    <span class="inline-flex items-center self-start sm:self-center shrink-0 rounded-full px-3 py-1 text-xs font-semibold capitalize
+                        {{ ['confirmed' => 'bg-emerald-100 text-emerald-800', 'pending' => 'bg-amber-100 text-amber-800'][$terdekat->status] ?? 'bg-gray-100 text-gray-700' }}">
                         {{ $terdekat->status }}
                     </span>
                 @endif
@@ -91,7 +91,7 @@
         </section>
 
         {{-- Pilihan Olahraga --}}
-        <section id="pilihan-olahraga" class="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs">
+        <section id="pilihan-olahraga" class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs scroll-mt-24">
             <div class="flex items-center justify-between gap-2 mb-4">
                 <div>
                     <h2 class="text-base font-bold text-gray-900">Pilihan Olahraga</h2>
@@ -121,7 +121,7 @@
         </section>
 
         {{-- Daftar Lapangan --}}
-        <section id="daftar-lapangan" class="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs">
+        <section id="daftar-lapangan" class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs scroll-mt-24">
             <div class="flex items-center justify-between gap-3 mb-5">
                 <div>
                     <h2 class="text-lg font-bold text-gray-900">
