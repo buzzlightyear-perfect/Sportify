@@ -9,11 +9,6 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void
-    {
-        //
-    }
-
     public function boot(): void
     {
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
@@ -21,7 +16,5 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
             ->by($request->input('email').'|'.$request->ip()));
-
-        RateLimiter::for('webhook', fn () => Limit::perMinute(120));
     }
 }

@@ -2,17 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 class Pengguna extends Authenticatable
 {
-    
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens;
 
     protected $table = 'pengguna';
 
@@ -35,25 +32,27 @@ class Pengguna extends Authenticatable
         ];
     }
 
-    /**
-     * Relasi ke TempatOlahraga (jika pengguna adalah pemilik/owner tempat olahraga)
-     */
+    public function toApi(): array
+    {
+        return [
+            'id' => $this->id,
+            'nama' => $this->nama,
+            'email' => $this->email,
+            'role' => $this->role,
+            'terdaftar_pada' => $this->created_at?->toIso8601String(),
+        ];
+    }
+
     public function tempatOlahraga(): HasMany
     {
         return $this->hasMany(TempatOlahraga::class, 'pengguna_id');
     }
 
-    /**
-     * Relasi ke Pemesanan (pemesanan yang dibuat oleh pengguna ini)
-     */
     public function pemesanan(): HasMany
     {
         return $this->hasMany(Pemesanan::class, 'pengguna_id');
     }
 
-    /**
-     * Relasi ke TempatOlahraga yang difavoritkan pengguna
-     */
     public function favoritTempat(): BelongsToMany
     {
         return $this->belongsToMany(TempatOlahraga::class, 'favorit', 'pengguna_id', 'tempat_olahraga_id')
