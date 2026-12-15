@@ -28,9 +28,15 @@ class DashboardController extends Controller
             ->orderBy('jam_mulai')
             ->first();
 
-        $olahraga = Olahraga::query()->orderBy('nama')->get();
+        $olahraga = Olahraga::query()
+            ->withCount('lapangan')
+            ->orderBy('nama')
+            ->get();
 
         $olahragaId = $request->integer('olahraga') ?: null;
+        $cari = trim((string) $request->query('cari', ''));
+        $lokasi = trim((string) $request->query('lokasi', ''));
+        $urut = $request->query('urut', 'termurah');
 
         $lapangan = Lapangan::query()
             ->with([
@@ -39,7 +45,20 @@ class DashboardController extends Controller
                 'tempatOlahraga.fotoTempat:id,tempat_olahraga_id,url_foto',
             ])
             ->when($olahragaId, fn ($q, $id) => $q->where('olahraga_id', $id))
-            ->orderBy('harga_per_jam')
+            ->when($cari !== '', function ($q) use ($cari) {
+                $q->where(function ($sub) use ($cari) {
+                    $sub->where('nama', 'like', "%{$cari}%")
+                        ->orWhereHas('tempatOlahraga', fn ($t) => $t->where('nama', 'like', "%{$cari}%"));
+                });
+            })
+            ->when($lokasi !== '', function ($q) use ($lokasi) {
+                $q->whereHas('tempatOlahraga', fn ($t) => $t->where('alamat', 'like', "%{$lokasi}%"));
+            })
+            ->when(
+                $urut === 'termahal',
+                fn ($q) => $q->orderByDesc('harga_per_jam'),
+                fn ($q) => $q->orderBy('harga_per_jam')
+            )
             ->get();
 
         return view('modules.home.dashboard', compact('pengguna', 'ringkasan', 'terdekat', 'olahraga', 'lapangan'));

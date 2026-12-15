@@ -5,7 +5,16 @@
 @section('content')
 {{-- Hero Banner --}}
     <section id="sewa-lapangan" class="relative bg-slate-900 text-white overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1600"
+        @php
+            $daftarBackground = [
+                asset('images/bg1.jpeg'),
+                asset('images/bg2.jpeg'),
+                asset('images/bg3.jpg'),
+                asset('images/bg4.jpeg'),
+                ];
+            $bgTerpilih = $daftarBackground[array_rand($daftarBackground)];
+        @endphp
+        <img src="{{ $bgTerpilih }}"
              alt="Arena Olahraga Sportify"
              class="absolute inset-0 w-full h-full object-cover opacity-65">
         <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent"></div>

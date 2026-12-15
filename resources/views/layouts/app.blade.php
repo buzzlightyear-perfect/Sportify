@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Sportify')</title>
     @vite(['resources/css/app.css'])
+    <style>
+        @font-face {
+            font-family: 'Scorety';
+            src: url('{{ asset('fonts/Scorety.otf') }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Marathon';
+            src: url('{{ asset('fonts/Marathon.otf') }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col antialiased">
     @guest
@@ -15,7 +31,6 @@
             $bukaMasuk = ! $bukaDaftar && (
                 old('_auth_form') === 'login'
                 || $errors->has('email')
-                || request()->routeIs('login')
             );
         @endphp
         <input type="radio" name="auth_modal" id="auth-modal-none" class="peer/none sr-only" @checked(! $bukaDaftar && ! $bukaMasuk)>
@@ -33,8 +48,11 @@
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-               class="shrink-0 font-extrabold text-2xl tracking-tight italic text-[#9E1420] hover:text-red-900 transition-colors">
-                SPORTIFY
+               class="shrink-0 group">
+                <span style="font-family: 'Scorety', sans-serif;"
+                      class="text-3xl text-[#9E1420] group-hover:text-red-900 transition-colors">
+                    Sportify
+                </span>
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Navigasi utama">

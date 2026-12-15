@@ -5,7 +5,14 @@
 @section('content')
     @php
         $tempat = $lapangan->tempatOlahraga;
-        $fotoPertama = $tempat?->fotoTempat->first();
+        $fotoPerCabor = [
+            'Badminton' => asset('images/Badminton.jpeg'),
+            'Basket' => asset('images/Basket.jpeg'),
+            'Futsal' => asset('images/Futsal.jpeg'),
+            'Mini Soccer' => asset('images/Minsoc.jpeg'),
+        ];
+        $fotoUrl = $fotoPerCabor[$lapangan->olahraga?->nama]
+            ?? $tempat?->fotoTempat->first()?->url_foto;
         $namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     @endphp
 
@@ -19,11 +26,11 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-xs">
-            @if ($fotoPertama)
-                <div class="relative h-64 sm:h-80 bg-slate-900">
-                    <img src="{{ $fotoPertama->url_foto }}"
+           @if ($fotoUrl)
+                <div style="height: 320px;" class="relative bg-slate-900 overflow-hidden">
+                    <img src="{{ $fotoUrl }}"
                          alt="{{ $lapangan->nama }}"
-                         class="w-full h-full object-cover">
+                         style="width: 100%; height: 100%; object-fit: cover;">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
                     @if ($lapangan->olahraga?->nama)
                         <span class="absolute top-4 left-4 inline-flex items-center rounded-full bg-red-700 text-white px-3 py-1 text-xs font-semibold shadow-xs">
