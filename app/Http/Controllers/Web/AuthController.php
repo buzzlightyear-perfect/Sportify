@@ -37,6 +37,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
@@ -72,6 +76,8 @@ class AuthController extends Controller
 
         return redirect()->route('dashboard');
     }
+        
+
 
     public function logout(Request $request): RedirectResponse
     {

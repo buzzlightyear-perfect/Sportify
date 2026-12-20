@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Models\Lapangan;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
@@ -26,4 +27,9 @@ Route::middleware('auth')->group(function () {
             'tempatOlahraga.jamOperasional',
         ]),
     ]))->name('lapangan.detail');
+});
+
+// Admin routes
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 });
