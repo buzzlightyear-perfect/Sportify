@@ -90,6 +90,7 @@
                             'Basket' => asset('images/Basket.jpeg'),
                             'Futsal' => asset('images/Futsal.jpeg'),
                             'Mini Soccer' => asset('images/Minsoc.jpeg'),
+                            'Tenis Lapangan' => asset('images/Tenis.jpg')
                         ];
                         $fotoUrl = $fotoPerCabor[$l->olahraga?->nama]
                             ?? $l->tempatOlahraga?->fotoTempat->first()?->url_foto;

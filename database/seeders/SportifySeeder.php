@@ -117,6 +117,14 @@ class SportifySeeder extends Seeder
             'harga_per_jam' => 60000.00,
         ]);
 
+        $lapanganTenis1 = Lapangan::create([
+            'tempat_olahraga_id' => $tempat1->id,
+            'olahraga_id' => $tenis->id,
+            'nama' => 'Lapangan Tenis Outdoor A',
+            'harga_per_jam' => 100000.00,
+        ]);
+
+
         // Foto Tempat #1
         FotoTempat::create([
             'tempat_olahraga_id' => $tempat1->id,
