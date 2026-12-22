@@ -32,41 +32,49 @@
     </section>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        {{-- Tombol Pilih Cabang Olahraga + Urutkan --}}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-3">
-                <label for="modal-cabor"
-                       class="inline-flex items-center gap-2.5 bg-white border border-gray-300 hover:border-[#9E1420] rounded-xl px-5 py-3 text-sm font-semibold text-gray-800 cursor-pointer shadow-xs transition-colors">
-                    <svg class="w-4 h-4 text-[#9E1420] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172"/>
-                    </svg>
-                    <span>{{ $caborAktif ? 'Cabang Olahraga: ' . $caborAktif->nama : 'Pilih Cabang Olahraga' }}</span>
-                    <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-                    </svg>
-                </label>
+        {{-- Bar Filter Cabang Olahraga (Dropdown) + Urutkan --}}
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white border border-gray-200 rounded-2xl p-4 shadow-2xs">
+                <form action="{{ route('dashboard') }}" method="GET" class="flex flex-wrap items-center gap-3">
+                    {{-- Pertahankan nilai urut saat mengganti cabor --}}
+                    @if (request('urut'))
+                        <input type="hidden" name="urut" value="{{ request('urut') }}">
+                    @endif
 
-                @if ($caborAktif)
-                    <a href="{{ route('dashboard') }}"
-                       class="inline-flex items-center gap-1.5 rounded-xl bg-red-50 border border-red-200 text-[#9E1420] text-xs font-semibold px-3.5 py-2.5 hover:bg-red-100">
-                        <span>Reset Filter</span>
-                        <span>×</span>
-                    </a>
-                @endif
+                    <label for="filter-olahraga" class="text-sm font-semibold text-gray-800 whitespace-nowrap">
+                        Cabang Olahraga
+                    </label>
+
+                    <select id="filter-olahraga" name="olahraga" onchange="this.form.submit()"
+                            class="text-sm font-semibold text-gray-900 bg-white border border-gray-300 hover:border-[#9E1420] rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#9E1420]/20 cursor-pointer min-w-[200px]">
+                        <option value="">Semua Cabang Olahraga</option>
+                        @foreach ($olahraga as $o)
+                            <option value="{{ $o->id }}" @selected(request('olahraga') == $o->id)>
+                                {{ $o->nama }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @if ($caborAktif)
+                        <a href="{{ route('dashboard', request()->only('urut')) }}"
+                        class="text-xs font-semibold text-[#9E1420] hover:underline whitespace-nowrap">
+                            Reset
+                        </a>
+                    @endif
+                </form>
+
+                <form action="{{ route('dashboard') }}" method="GET" class="flex items-center gap-2">
+                    {{-- Pertahankan nilai olahraga saat mengganti urutan --}}
+                    @if (request('olahraga'))
+                        <input type="hidden" name="olahraga" value="{{ request('olahraga') }}">
+                    @endif
+                    <label for="urut-lapangan" class="text-xs text-gray-500 whitespace-nowrap">Urutkan berdasarkan</label>
+                    <select id="urut-lapangan" name="urut" onchange="this.form.submit()"
+                            class="text-xs font-semibold text-gray-800 bg-white border border-gray-300 rounded-lg px-3 py-2 focus:outline-none cursor-pointer">
+                        <option value="termurah" @selected(request('urut', 'termurah') === 'termurah')>Harga Termurah</option>
+                        <option value="termahal" @selected(request('urut') === 'termahal')>Harga Termahal</option>
+                    </select>
+                </form>
             </div>
-
-            <form action="{{ route('dashboard') }}" method="GET" class="flex items-center gap-2">
-                @if (request('olahraga'))
-                    <input type="hidden" name="olahraga" value="{{ request('olahraga') }}">
-                @endif
-                <label class="text-xs text-gray-500">Urutkan berdasarkan</label>
-                <select name="urut" onchange="this.form.submit()"
-                        class="text-xs font-semibold text-gray-800 bg-white border border-gray-300 rounded-lg px-3 py-2 focus:outline-none cursor-pointer">
-                    <option value="termurah" @selected(request('urut', 'termurah') === 'termurah')>Harga Termurah</option>
-                    <option value="termahal" @selected(request('urut') === 'termahal')>Harga Termahal</option>
-                </select>
-            </form>
-        </div>
 
         {{-- Daftar Lapangan --}}
         <section id="daftar-lapangan" class="space-y-4 pt-4 border-t border-gray-200">
