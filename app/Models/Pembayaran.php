@@ -13,6 +13,7 @@ class Pembayaran extends Model
         'pemesanan_id',
         'metode_pembayaran',
         'jumlah',
+        'bukti_pembayaran',
         'status',
         'dibayar_pada',
     ];

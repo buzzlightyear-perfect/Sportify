@@ -122,6 +122,109 @@
                     </div>
                 @endif
 
+
+{{-- Form Booking --}}
+@if (auth()->user()->role === 'customer')
+    <div class="mt-8 pt-6 border-t border-gray-200">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">
+            Pesan Lapangan
+        </h2>
+
+        <p class="text-sm text-gray-500 mb-5">
+            Silakan tentukan tanggal dan waktu pemesanan lapangan.
+        </p>
+
+        {{-- Notifikasi error --}}
+        @if ($errors->any())
+            <div class="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+                {{ $errors->first() }}
+            </div>
+        @endif
+        {{-- Notifikasi berhasil --}}
+        @if (session('success'))
+            <div class="mb-4 rounded-lg bg-green-50 border border-green-200 p-3 text-sm text-green-700">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        {{-- Form pemesanan --}}
+        <form action="{{ route('booking.store') }}" method="POST"
+              class="space-y-4">
+            @csrf
+
+            <input type="hidden" name="lapangan_id"
+                   value="{{ $lapangan->id }}">
+
+            <div>
+                <label for="tanggal_booking"
+                       class="block text-sm font-semibold text-gray-700 mb-2">
+                    Tanggal Booking
+                </label>
+
+                <input type="date"
+                       id="tanggal_booking"
+                       name="tanggal_booking"
+                       min="{{ now()->toDateString() }}"
+                       value="{{ old('tanggal_booking') }}"
+                       required
+                       class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:ring-red-600">
+
+                @error('tanggal_booking')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="jam_mulai"
+                           class="block text-sm font-semibold text-gray-700 mb-2">
+                        Jam Mulai
+                    </label>
+
+                    <input type="time"
+                           id="jam_mulai"
+                           name="jam_mulai"
+                           value="{{ old('jam_mulai') }}"
+                           required
+                           class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:ring-red-600">
+
+                    @error('jam_mulai')
+                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="jam_selesai"
+                           class="block text-sm font-semibold text-gray-700 mb-2">
+                        Jam Selesai
+                    </label>
+
+                    <input type="time"
+                           id="jam_selesai"
+                           name="jam_selesai"
+                           value="{{ old('jam_selesai') }}"
+                           required
+                           class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:ring-red-600">
+
+                    @error('jam_selesai')
+                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-500">
+                Minimal pemesanan 1 jam dan berlaku kelipatan 1 jam.
+            </p>
+
+            <button type="submit"
+                    class="w-full rounded-xl bg-red-700 hover:bg-red-800 text-white font-semibold text-sm py-3 transition-colors">
+                Pesan Sekarang
+            </button>
+        </form>
+    </div>
+@endif
+
+
                 <div class="mt-8 pt-6 border-t border-gray-200 flex items-center justify-between">
                     <a href="{{ route('dashboard') }}"
                        class="inline-flex items-center justify-center rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-semibold px-5 py-2.5 transition-colors">

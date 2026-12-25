@@ -22,12 +22,14 @@ class SportifySeeder extends Seeder
     public function run(): void
     {
         // 1. Seed Pengguna (Admin, Pemilik/Owner, Pelanggan/Customer)
-        $admin = Pengguna::create([
-            'nama' => 'Administrator Sportify',
-            'email' => 'admin@sportify.com',
-            'password' => Hash::make('password123'),
-            'role' => 'admin',
-        ]);
+        $admin = Pengguna::updateOrCreate(
+            ['email' => 'admin@sportify.com'],
+            [
+                'nama' => 'Admin Sportify',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
 
         $ownerBudi = Pengguna::create([
             'nama' => 'Budi Santoso (Owner)',

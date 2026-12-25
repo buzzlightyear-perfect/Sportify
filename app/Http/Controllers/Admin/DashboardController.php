@@ -18,7 +18,7 @@ class DashboardController extends Controller
 
         $totalPemesanan = Pemesanan::count();
 
-        $totalPendapatan = Pembayaran::where('status', 'berhasil')->sum('jumlah');
+        $totalPendapatan = Pembayaran::where('status', 'paid')->sum('jumlah');
 
         return view('admin.dashboard', compact(
             'totalPengguna',
